@@ -1,10 +1,11 @@
 # `eslint-plugin-userscripts`
 
-Implements rules for userscripts in `eslint`.
+Implements rules for userscripts in `eslint`. It also works in `oxlint`.
 
 ## Installation
 
-You'll first need to install [ESLint](http://eslint.org):
+You'll first need to install [ESLint](http://eslint.org), or
+[Oxlint](https://oxc.rs/docs/guide/usage/linter) if you use that instead:
 
 ```shell
 npm install eslint --save-dev
@@ -53,6 +54,64 @@ module.exports = [
   }
 ];
 ```
+
+## Usage in Oxlint
+
+All of the rules, their options and their fixes also work in
+[Oxlint](https://oxc.rs/docs/guide/usage/linter), and you don't need ESLint
+installed. Oxlint's [support for JS plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins)
+is still in alpha.
+
+To use the recommended rules, create an `oxlint.config.ts` file. This needs
+Node.js v22.18+ or v24+:
+
+```ts
+import { defineConfig } from 'oxlint';
+import userscripts from 'eslint-plugin-userscripts';
+
+export default defineConfig({
+  jsPlugins: ['eslint-plugin-userscripts'],
+  settings: {
+    userscriptVersions: {
+      violentmonkey: '*'
+    }
+  },
+  overrides: [
+    {
+      files: ['*.user.js'],
+      rules: {
+        ...userscripts.configs.recommended.rules
+      }
+    }
+  ]
+});
+```
+
+`.oxlintrc.json` can't load the recommended rules, so list the ones you want:
+
+```json
+{
+  "jsPlugins": ["eslint-plugin-userscripts"],
+  "settings": {
+    "userscriptVersions": {
+      "violentmonkey": "*"
+    }
+  },
+  "overrides": [
+    {
+      "files": ["*.user.js"],
+      "rules": {
+        "userscripts/no-invalid-headers": "error",
+        "userscripts/no-invalid-grant": "error",
+        "userscripts/align-attributes": ["error", 2]
+      }
+    }
+  ]
+}
+```
+
+`oxlint --fix` only makes one pass over each file. When several rules fix the
+same lines, run it again until nothing changes.
 
 ## Supported Rules
 
