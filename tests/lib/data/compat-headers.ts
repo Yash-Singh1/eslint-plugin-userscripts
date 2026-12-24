@@ -1,3 +1,4 @@
+import { isValidRange } from '../../utils/isValidRange';
 import type {
   CompatMap,
   VersionAssertion
@@ -31,6 +32,9 @@ describe('headers data', () => {
                   ]);
                 compatabilityAssertion.should.have.property('versionConstraint')
                   .a.String;
+                isValidRange(
+                  compatabilityAssertion.versionConstraint
+                ).should.be.true();
               }
             );
           }

@@ -1,3 +1,4 @@
+import { isValidRange } from '../../utils/isValidRange';
 import { compatMap, gmPolyfillOverride } from '../../../lib/data/compat-grant';
 import type { VersionAssertion } from '../../../lib/data/version-assertion';
 
@@ -10,8 +11,14 @@ function validateCompatibilityData(compatabilityData: VersionAssertion[]) {
       compatabilityAssertion.should.have
         .property('type')
         .a.String()
-        .equalOneOf(['adguard', 'tampermonkey', 'greasemonkey', 'violentmonkey']);
+        .equalOneOf([
+          'adguard',
+          'tampermonkey',
+          'greasemonkey',
+          'violentmonkey'
+        ]);
       compatabilityAssertion.should.have.property('versionConstraint').a.String;
+      isValidRange(compatabilityAssertion.versionConstraint).should.be.true();
     }
   );
 }

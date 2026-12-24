@@ -4,6 +4,104 @@ import { RuleTester } from 'eslint';
 const ruleTester = new RuleTester();
 ruleTester.run('compat-grant', compatGrant, {
   valid: [
+    {
+      code: `// ==UserScript==
+// @grant unsafeWindow
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { greasemonkey: '>4' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM_audio
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { tampermonkey: '>=5.4' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.audio
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { tampermonkey: '>=5.4' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM_mcp
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { violentmonkey: '>=2.50.1' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.cookie
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { violentmonkey: '>=2.50.1' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM_getValues
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { violentmonkey: '>=2.50.1' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.log
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { violentmonkey: '>=2.50.1' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.addValueChangeListener
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { violentmonkey: '>=2.50.1' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant window.onurlchange
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { adguard: '*' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.getResourceUrl
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { violentmonkey: '2.13.0.10' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.getResourceURL
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { violentmonkey: '2.13.0' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM_addStyle
+// ==/UserScript==`,
+      options: [{ gmPolyfill: true }],
+      settings: { userscriptVersions: { greasemonkey: '>=4' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.addStyle
+// ==/UserScript==`,
+      options: [{ gmPolyfill: true }],
+      settings: { userscriptVersions: { greasemonkey: '>=4' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.log
+// ==/UserScript==`,
+      options: [{ gmPolyfill: true }],
+      settings: { userscriptVersions: { greasemonkey: '>=4' } }
+    },
     `// ==UserScript==
 // @grant         GM.openInTab
 // @grant         GM_openInTab
@@ -34,7 +132,7 @@ ruleTester.run('compat-grant', compatGrant, {
       settings: {
         userscriptVersions: {
           tampermonkey: '*',
-          greasemonkey: '*'
+          violentmonkey: '*'
         }
       }
     },
@@ -113,6 +211,90 @@ ruleTester.run('compat-grant', compatGrant, {
     }
   ],
   invalid: [
+    {
+      code: `// ==UserScript==
+// @grant GM_audio
+// ==/UserScript==`,
+      errors: [
+        {
+          messageId: 'noSupportingCompatGrant',
+          data: { requestedGrant: 'GM_audio' }
+        }
+      ],
+      settings: { userscriptVersions: { tampermonkey: '<5.4' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM_cookie
+// ==/UserScript==`,
+      errors: [
+        {
+          messageId: 'noSupportingCompatGrant',
+          data: { requestedGrant: 'GM_cookie' }
+        }
+      ],
+      settings: { userscriptVersions: { violentmonkey: '<2.35.1' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM_mcp
+// ==/UserScript==`,
+      errors: [
+        {
+          messageId: 'noSupportingCompatGrant',
+          data: { requestedGrant: 'GM_mcp' }
+        }
+      ],
+      settings: { userscriptVersions: { violentmonkey: '<=2.50.0' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM_getValues
+// ==/UserScript==`,
+      errors: [
+        {
+          messageId: 'noSupportingCompatGrant',
+          data: { requestedGrant: 'GM_getValues' }
+        }
+      ],
+      settings: { userscriptVersions: { violentmonkey: '<=2.19.0' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.getResourceUrl
+// ==/UserScript==`,
+      errors: [
+        {
+          messageId: 'noSupportingCompatGrant',
+          data: { requestedGrant: 'GM.getResourceUrl' }
+        }
+      ],
+      settings: { userscriptVersions: { violentmonkey: '2.13.0' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM.log
+// ==/UserScript==`,
+      errors: [
+        {
+          messageId: 'noSupportingCompatGrant',
+          data: { requestedGrant: 'GM.log' }
+        }
+      ],
+      settings: { userscriptVersions: { greasemonkey: '>=4' } }
+    },
+    {
+      code: `// ==UserScript==
+// @grant GM_webRequest
+// ==/UserScript==`,
+      errors: [
+        {
+          messageId: 'noSupportingCompatGrant',
+          data: { requestedGrant: 'GM_webRequest' }
+        }
+      ],
+      settings: { userscriptVersions: { tampermonkey: '>=5.2' } }
+    },
     {
       code: `
     // ==UserScript==
@@ -199,7 +381,7 @@ ruleTester.run('compat-grant', compatGrant, {
       ],
       settings: {
         userscriptVersions: {
-          violentmonkey: '*',
+          violentmonkey: '<=2.13.0',
           tampermonkey: '*'
         }
       }

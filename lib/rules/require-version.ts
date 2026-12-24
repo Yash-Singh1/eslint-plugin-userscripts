@@ -15,7 +15,7 @@ export default createValidator({
     }
 
     const versionWhitespace = /^(\s*\/\/\s*)/.exec(
-      context.sourceCode.lines[attrVal.comment.loc.start.line]
+      context.sourceCode.lines[attrVal.comment.loc.start.line - 1]
     )?.[1];
     if (versionWhitespace && !versionRegex.test(attrVal.val)) {
       context.report({

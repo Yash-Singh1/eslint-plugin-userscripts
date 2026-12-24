@@ -4,6 +4,13 @@ import { RuleTester } from 'eslint';
 const ruleTester = new RuleTester();
 ruleTester.run('compat-headers', compatHeaders, {
   valid: [
+    {
+      code: `// ==UserScript==
+// @namespace example.com
+// ==/UserScript==`,
+      options: [{ requireAllCompatible: true }],
+      settings: { userscriptVersions: { adguard: '*' } }
+    },
     `// ==UserScript==
 // @grant         GM.openInTab
 // @grant         GM_openInTab
@@ -74,6 +81,30 @@ ruleTester.run('compat-headers', compatHeaders, {
     }
   ],
   invalid: [
+    {
+      code: `// ==UserScript==
+// @user-agent x
+// ==/UserScript==`,
+      errors: [
+        {
+          messageId: 'noSupportingCompatHeader',
+          data: { headerName: 'user-agent' }
+        }
+      ],
+      settings: { userscriptVersions: { tampermonkey: '>=4' } }
+    },
+    {
+      code: `// ==UserScript==
+// @webRequest []
+// ==/UserScript==`,
+      errors: [
+        {
+          messageId: 'noSupportingCompatHeader',
+          data: { headerName: 'webRequest' }
+        }
+      ],
+      settings: { userscriptVersions: { tampermonkey: '>=5.2' } }
+    },
     {
       code: `
     // ==UserScript==

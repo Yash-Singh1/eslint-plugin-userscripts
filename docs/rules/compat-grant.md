@@ -14,7 +14,7 @@ This rule looks for your [settings provided](https://eslint.org/docs/user-guide/
 in the eslintrc.
 
 The settings must contain a `userscriptVersions` property with the keys of `tampermonkey`,
-`greasemonkey`, `violentmonkey` (you can exclude some of them if you don't
+`greasemonkey`, `violentmonkey`, `adguard` (you can exclude some of them if you don't
 support them) with their values being semver [version constraints](https://github.com/npm/node-semver#ranges).
 
 Optionally, you may also include a `userscriptGrantCompatabilityOverrides` property
@@ -177,8 +177,7 @@ This rule has an object option with the following properties:
 {
   "userscriptVersions": {
     "tampermonkey": ">4.5",
-    "violentmonkey": "*",
-    "greasemonkey": ">=4.1"
+    "violentmonkey": ">=2.13.1"
   }
 }
 ```
@@ -202,7 +201,7 @@ This rule has an object option with the following properties:
 {
   "userscriptVersions": {
     "tampermonkey": ">4.5",
-    "violentmonkey": "<=2.13.0", // As of 2.13.0, GM.log is not supported
+    "violentmonkey": "<=2.13.0", // GM.log is only supported after 2.13.0
     "greasemonkey": ">=4.1"
   }
 }

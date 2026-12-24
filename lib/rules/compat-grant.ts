@@ -30,6 +30,7 @@ export default createValidator({
     }
 
     const supports: boolean[] = [];
+    let ignored = false;
 
     function doesSupport(givenGrant: string) {
       const compatValue:
@@ -43,7 +44,12 @@ export default createValidator({
         ? compatValue
         : [];
 
-      if (!compatValue || compatValue === 'ignore') {
+      if (compatValue === 'ignore') {
+        ignored = true;
+        return;
+      }
+
+      if (!compatValue) {
         return;
       }
 
@@ -103,6 +109,11 @@ export default createValidator({
 
     if (overrides[requestedGrant] || gmPolyfillFallback) {
       doesSupport(requestedGrant);
+    }
+
+    // Provided by the polyfill itself, so there is no manager support to check
+    if (ignored && supports.length === 0) {
+      return;
     }
 
     if (

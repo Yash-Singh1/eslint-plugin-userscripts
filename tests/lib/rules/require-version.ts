@@ -62,6 +62,13 @@ ruleTester.run('require-version', requireVersion, {
   invalid: [
     {
       code: `// ==UserScript==
+// @version beta
+
+// ==/UserScript==`,
+      errors: [{ messageId: 'invalidVersion' }]
+    },
+    {
+      code: `// ==UserScript==
     // @description abc
     // ==/UserScript==`,
       errors: [{ messageId: 'missingAttribute' }]

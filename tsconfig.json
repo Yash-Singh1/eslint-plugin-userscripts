@@ -15,6 +15,7 @@
     "preserveWatchOutput": true,
     "skipLibCheck": true,
     "strict": true,
+    "lib": ["es2021"],
     "target": "es2020"
   },
   "include": ["lib/**/*.ts", "tests/**/*.ts", "should"],
