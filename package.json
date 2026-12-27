@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-userscripts",
-  "version": "0.5.6",
+  "version": "0.6.0",
   "description": "Implements rules for userscripts metadata in eslint",
   "keywords": [
     "eslint",
