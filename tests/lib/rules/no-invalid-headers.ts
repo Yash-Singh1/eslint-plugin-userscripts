@@ -65,6 +65,13 @@ ruleTester.run('no-invalid-headers', noInvalidHeader, {
           data: { header: '@notwhitelisted' }
         }
       ]
-    }
+    },
+    // Names that objects inherit
+    ...['constructor', 'toString', '__proto__'].map((header) => ({
+      code: `// ==UserScript==
+      // @${header} value
+      // ==/UserScript==`,
+      errors: [{ messageId: 'invalidHeader', data: { header: `@${header}` } }]
+    }))
   ]
 });

@@ -9,7 +9,9 @@ export default createValidator({
     'ensures compatibility across targeted userscript managers when using headers',
   required: false,
   validator: ({ attrVal, context }) => {
-    if (!context.settings.userscriptVersions) {
+    const userscriptVersions = context.settings.userscriptVersions as
+      Record<string, string> | undefined;
+    if (!userscriptVersions) {
       return;
     }
 
@@ -24,17 +26,15 @@ export default createValidator({
 
     if (
       headerName.includes(':') &&
-      nonLocaleHeaderName in compatMap.localized
+      Object.hasOwn(compatMap.localized, nonLocaleHeaderName)
     ) {
-      for (const versionConstraint in context.settings.userscriptVersions) {
+      for (const versionConstraint in userscriptVersions) {
         const foundAssertion = compatMap.localized[nonLocaleHeaderName]!.find(
           (constraint) => constraint.type === versionConstraint
         );
         const supported = foundAssertion
           ? intersects(
-              cleanupRange(
-                context.settings.userscriptVersions[versionConstraint]
-              ),
+              cleanupRange(userscriptVersions[versionConstraint]),
               cleanupRange(foundAssertion.versionConstraint)
             )
           : false;
@@ -44,16 +44,14 @@ export default createValidator({
           allVersionsSupport = false;
         }
       }
-    } else if (headerName in compatMap.unlocalized) {
-      for (const versionConstraint in context.settings.userscriptVersions) {
+    } else if (Object.hasOwn(compatMap.unlocalized, headerName)) {
+      for (const versionConstraint in userscriptVersions) {
         const foundAssertion = compatMap.unlocalized[headerName]!.find(
           (constraint) => constraint.type === versionConstraint
         );
         const supported = foundAssertion
           ? intersects(
-              cleanupRange(
-                context.settings.userscriptVersions[versionConstraint]
-              ),
+              cleanupRange(userscriptVersions[versionConstraint]),
               cleanupRange(foundAssertion.versionConstraint),
               true
             )
@@ -64,7 +62,7 @@ export default createValidator({
           allVersionsSupport = false;
         }
       }
-    } else if (compatMap.nonFunctional[headerName]) {
+    } else if (Object.hasOwn(compatMap.nonFunctional, headerName)) {
       return;
     }
 
@@ -83,9 +81,9 @@ export default createValidator({
     } else if (
       (!allRequired && allVersionsDontSupport) ||
       !(
-        headerName in compatMap.nonFunctional ||
-        headerName in compatMap.unlocalized ||
-        nonLocaleHeaderName in compatMap.localized
+        Object.hasOwn(compatMap.nonFunctional, headerName) ||
+        Object.hasOwn(compatMap.unlocalized, headerName) ||
+        Object.hasOwn(compatMap.localized, nonLocaleHeaderName)
       )
     ) {
       context.report({

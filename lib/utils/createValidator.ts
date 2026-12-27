@@ -137,7 +137,9 @@ export function createValidator({
   runOnce = false,
   description,
   schema
-}: OptionsRunMultiple | OptionsRunOnce) {
+}: OptionsRunMultiple | OptionsRunOnce): Rule.RuleModule & {
+  meta: { docs: { description: string } };
+} {
   const nameList: string[] = typeof name === 'string' ? [name] : name;
 
   return {
@@ -150,8 +152,7 @@ export function createValidator({
             required
               ? `require ${validator ? 'and validate ' : ''}`
               : 'validate '
-          }${nameList.join(' and ')} in the metadata for userscripts`,
-        category: 'Best Practices'
+          }${nameList.join(' and ')} in the metadata for userscripts`
       },
       schema: required
         ? [
@@ -174,7 +175,9 @@ export function createValidator({
 
       const result = parse(sourceCode);
 
-      const metadata: Record<string, Metadata | Metadata[]> = {};
+      // Without a prototype, so that headers like "@constructor" don't match inherited properties
+      const metadata: Record<string, Metadata | Metadata[]> =
+        Object.create(null);
       const lines = result.lines.filter(
         (line) => line.metadataInfo
       ) as FilterTrue<ParsingResult['lines'][number]>[];
@@ -295,5 +298,5 @@ export function createValidator({
 
       return {} as Record<string, never>;
     }
-  } satisfies Rule.RuleModule;
+  };
 }

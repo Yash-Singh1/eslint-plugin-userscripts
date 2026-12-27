@@ -200,6 +200,18 @@ ruleTester.run('compat-headers', compatHeaders, {
           greasemonkey: '*'
         }
       }
-    }
+    },
+    // Names that objects inherit
+    ...['constructor', 'constructor:de', 'toString', '__proto__'].map(
+      (headerName) => ({
+        code: `// ==UserScript==
+      // @${headerName} value
+      // ==/UserScript==`,
+        errors: [
+          { messageId: 'noSupportingCompatHeader', data: { headerName } }
+        ],
+        settings: { userscriptVersions: { violentmonkey: '*' } }
+      })
+    )
   ]
 });

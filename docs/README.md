@@ -29,7 +29,28 @@ Add `userscripts` to the plugins section of your `.eslintrc` configuration file:
 
 ## Usage in recent flat config
 
-Add an element to the config array in your `eslint.config.*` file :
+Extend the recommended config in your `eslint.config.*` file:
+
+```js
+const { defineConfig } = require('eslint/config');
+const userscripts = require('eslint-plugin-userscripts');
+
+module.exports = defineConfig([
+  // other configs
+  {
+    files: ['**/*.user.js'],
+    extends: [userscripts.configs['flat/recommended']],
+    settings: {
+      userscriptVersions: {
+        violentmonkey: '*'
+      }
+    }
+  }
+]);
+```
+
+ESLint versions before 9.22 don't have `defineConfig`. There, spread the config
+into the object instead of using `extends`:
 
 ```js
 const userscripts = require('eslint-plugin-userscripts');
@@ -37,20 +58,8 @@ const userscripts = require('eslint-plugin-userscripts');
 module.exports = [
   // other configs
   {
-    files: ['*.user.js'],
-    plugins: {
-      userscripts: {
-        rules: userscripts.rules
-      }
-    },
-    rules: {
-      ...userscripts.configs.recommended.rules
-    },
-    settings: {
-      userscriptVersions: {
-        violentmonkey: '*'
-      }
-    }
+    ...userscripts.configs['flat/recommended'],
+    files: ['**/*.user.js']
   }
 ];
 ```
