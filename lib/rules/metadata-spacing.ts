@@ -5,9 +5,7 @@ export default {
   meta: {
     type: 'suggestion',
     docs: {
-      description:
-        'ensure there is a newline between the metadata and the code',
-      category: 'Best Practices'
+      description: 'ensure there is a newline between the metadata and the code'
     },
     fixable: 'whitespace',
     messages: {

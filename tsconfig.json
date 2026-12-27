@@ -9,14 +9,16 @@
     "forceConsistentCasingInFileNames": true,
     "inlineSources": false,
     "isolatedModules": true,
-    "moduleResolution": "node",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "preserveWatchOutput": true,
     "skipLibCheck": true,
     "strict": true,
-    "lib": ["es2021"],
-    "target": "es2020"
+    "lib": ["es2022"],
+    "target": "es2020",
+    "types": ["node", "mocha", "should"]
   },
   "include": ["lib/**/*.ts", "tests/**/*.ts", "should"],
   "exclude": ["node_modules"]

@@ -14,8 +14,8 @@ This rule looks for your [settings provided](https://eslint.org/docs/user-guide/
 in the eslintrc.
 
 The settings must contain a `userscriptVersions` property with the keys of `tampermonkey`,
-`greasemonkey`, `violentmonkey`, `adguard` (you can exclude some of them if you don't
-support them) with their values being semver [version constraints](https://github.com/npm/node-semver#ranges).
+`greasemonkey`, `violentmonkey`, `adguard` (you can exclude some of them if you
+don't support them) with their values being semver [version constraints](https://github.com/npm/node-semver#ranges).
 
 ## Options
 

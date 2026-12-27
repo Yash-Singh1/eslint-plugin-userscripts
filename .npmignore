@@ -6,7 +6,7 @@ coverage/
 .github/
 .husky/
 .prettierrc.json
-.eslintrc.js
+eslint.config.mjs
 .markdownlint.json
 .gitpod.yml
 tsup.config.ts

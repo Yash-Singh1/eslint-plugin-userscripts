@@ -6,8 +6,7 @@ export default {
   meta: {
     type: 'suggestion',
     docs: {
-      description: 'ensure userscripts have valid metadata',
-      category: 'Possible Errors'
+      description: 'ensure userscripts have valid metadata'
     },
     messages: {
       metadataRequired: 'Add metadata to the userscript',

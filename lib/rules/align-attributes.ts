@@ -6,8 +6,7 @@ export default {
   meta: {
     type: 'suggestion',
     docs: {
-      description: 'aligns attributes in the metadata',
-      category: 'Stylistic Issues'
+      description: 'aligns attributes in the metadata'
     },
     schema: [
       {

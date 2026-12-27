@@ -10,7 +10,9 @@ export default createValidator({
     'ensures compatibility across targeted userscript managers when using grants',
   required: false,
   validator: ({ attrVal, context }) => {
-    if (!context.settings.userscriptVersions) {
+    const userscriptVersions = context.settings.userscriptVersions as
+      Record<string, string> | undefined;
+    if (!userscriptVersions) {
       return;
     }
 
@@ -72,7 +74,7 @@ export default createValidator({
         }
       }
 
-      for (const versionConstraint in context.settings.userscriptVersions) {
+      for (const versionConstraint in userscriptVersions) {
         const foundAssertion = compatVersions.find(
           (constraint) => constraint.type === versionConstraint
         );
@@ -85,9 +87,7 @@ export default createValidator({
         supports.push(
           (foundAssertion
             ? intersects(
-                cleanupRange(
-                  context.settings.userscriptVersions[versionConstraint]
-                ),
+                cleanupRange(userscriptVersions[versionConstraint]),
                 cleanupRange(foundAssertion.versionConstraint),
                 true
               )
@@ -96,9 +96,7 @@ export default createValidator({
             gmPolyfillOverride[givenGrant] &&
             secondAssertionFound
               ? intersects(
-                  cleanupRange(
-                    context.settings.userscriptVersions[versionConstraint]
-                  ),
+                  cleanupRange(userscriptVersions[versionConstraint]),
                   cleanupRange(secondAssertionFound.versionConstraint),
                   true
                 )

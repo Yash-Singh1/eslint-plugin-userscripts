@@ -4,8 +4,7 @@ export default {
   meta: {
     type: 'suggestion',
     docs: {
-      description: 'ensure userscripts end with .user.js',
-      category: 'Best Practices'
+      description: 'ensure userscripts end with .user.js'
     },
     schema: [
       {
@@ -17,8 +16,7 @@ export default {
     }
   },
   create: (context) => {
-    // istanbul ignore next
-    const fileName = context.filename ?? context.getFilename();
+    const fileName = context.filename;
 
     if (fileName === '<input>' || fileName === '<text>') {
       return {};

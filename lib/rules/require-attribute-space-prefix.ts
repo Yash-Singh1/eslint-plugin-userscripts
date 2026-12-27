@@ -5,8 +5,7 @@ export default {
   meta: {
     type: 'suggestion',
     docs: {
-      description: 'ensure atributes are prefixed by a space',
-      category: 'Possible Errors'
+      description: 'ensure atributes are prefixed by a space'
     },
     messages: {
       attributeNotPrefixedBySpace: 'Attributes should be prefixed by a space'
