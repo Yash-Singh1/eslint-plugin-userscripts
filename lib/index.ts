@@ -15,7 +15,7 @@ import requireDownloadUrl from './rules/require-download-url';
 import requireName from './rules/require-name';
 import requireVersion from './rules/require-version';
 import useHomepageAndUrl from './rules/use-homepage-and-url';
-import type { ESLint, Rule } from 'eslint';
+import type { ESLint, Linter, Rule } from 'eslint';
 
 const rules = Object.fromEntries(
   Object.entries({
@@ -42,26 +42,36 @@ const rules = Object.fromEntries(
   })
 ) satisfies ESLint.Plugin['rules'];
 
+const recommendedRules = {
+  'userscripts/filename-user': ['error', 'always'],
+  'userscripts/no-invalid-metadata': ['error', { top: 'required' }],
+  'userscripts/require-name': ['error', 'required'],
+  'userscripts/require-description': ['error', 'required'],
+  'userscripts/require-version': ['error', 'required'],
+  'userscripts/require-attribute-space-prefix': 'error',
+  'userscripts/use-homepage-and-url': 'error',
+  'userscripts/require-download-url': 'error',
+  'userscripts/align-attributes': ['error', 2],
+  'userscripts/metadata-spacing': 'error',
+  'userscripts/no-invalid-headers': 'error',
+  'userscripts/no-invalid-grant': 'error',
+  'userscripts/compat-grant': 'off',
+  'userscripts/compat-headers': 'off',
+  'userscripts/better-use-match': 'warn'
+} satisfies Linter.RulesRecord;
+
 const configs = {
   recommended: {
     plugins: ['userscripts'],
-    rules: {
-      'userscripts/filename-user': ['error', 'always'],
-      'userscripts/no-invalid-metadata': ['error', { top: 'required' }],
-      'userscripts/require-name': ['error', 'required'],
-      'userscripts/require-description': ['error', 'required'],
-      'userscripts/require-version': ['error', 'required'],
-      'userscripts/require-attribute-space-prefix': 'error',
-      'userscripts/use-homepage-and-url': 'error',
-      'userscripts/require-download-url': 'error',
-      'userscripts/align-attributes': ['error', 2],
-      'userscripts/metadata-spacing': 'error',
-      'userscripts/no-invalid-headers': 'error',
-      'userscripts/no-invalid-grant': 'error',
-      'userscripts/compat-grant': 'off',
-      'userscripts/compat-headers': 'off',
-      'userscripts/better-use-match': 'warn'
-    }
+    rules: recommendedRules
+  },
+  'flat/recommended': {
+    name: 'userscripts/flat/recommended',
+    plugins: {
+      // ESLint only accepts a plugin twice if it's the same object, so this has to be what users import
+      userscripts: module.exports as ESLint.Plugin
+    },
+    rules: recommendedRules
   }
 } satisfies ESLint.Plugin['configs'];
 
